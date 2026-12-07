@@ -1,5 +1,5 @@
 Name:           vaela-desktop
-Version:        1.3.9
+Version:        1.3.10
 Release:        1%{?dist}
 Summary:        Vaela, a Vivaldi-style desktop built on KWin
 License:        GPL-2.0-or-later
@@ -91,6 +91,10 @@ ctest --test-dir %{__cmake_builddir} --output-on-failure
 %config(noreplace) %{_sysconfdir}/xdg/autostart/vaela-shell.desktop
 
 %changelog
+* Mon Dec 07 2026 Vaela contributors - 1.3.10-1
+- Rebuild the Arch package for Plasma/KWin 6.8.4 and Qt 6.12.1.
+- Ignore windows hidden by Show Desktop when picking the window under a right-button press.
+
 * Mon Nov 16 2026 Vaela contributors - 1.3.9-1
 - Leave full-screen windows alone: no mouse gestures or radial menu on them.
 - Hide the layout switch and workspace bar handles on a monitor showing a full-screen window.

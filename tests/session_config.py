@@ -146,6 +146,7 @@ wallpaperplugin=org.kde.image
                 self.layout.write_text(original)
                 launcher.configure(False)
                 self.assertEqual(self.layout.read_text(), original)
+
     def test_empty_image_keeps_desktop_options_and_ignores_live_donors(self):
         original = """[Containments][43]
 plugin=org.kde.plasma.folder

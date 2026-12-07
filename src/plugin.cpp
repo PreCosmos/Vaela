@@ -288,12 +288,13 @@ class Vaela : public Plugin, public InputEventFilter {
         for(const QRect &r:covered) area+=qint64(r.width())*r.height();
         return area*100>=qint64(screen.width())*screen.height()*85;
     }
-    // The topmost window drawn at pos, of any kind; one reaching over from another monitor is not.
+    // The topmost window drawn at pos, of any kind; one reaching over from another monitor is not,
+    // nor one hidden by Show Desktop, which would otherwise take the desktop's right button.
     Window *windowAt(const QPointF &pos) const {
         const auto stack=workspace()->stackingOrder();
         for(auto it=stack.crbegin();it!=stack.crend();++it) {
             auto w=*it;
-            if(!overhang(w,pos) && w->isOnCurrentDesktop() && w->isOnCurrentActivity() && !w->isMinimized() && w->frameGeometry().contains(pos)) return w;
+            if(!overhang(w,pos) && w->isShown() && w->isOnCurrentDesktop() && w->isOnCurrentActivity() && w->frameGeometry().contains(pos)) return w;
         }
         return nullptr;
     }

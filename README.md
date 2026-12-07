@@ -46,7 +46,7 @@ login screen.
 - Arch Linux or CachyOS, or Fedora 44/45 and their Atomic derivatives, x86_64.
 - A matching KWin build. Vaela uses KWin's internal interfaces and must be rebuilt
   after KWin updates. The Arch package pins the upstream KWin version it builds
-  against. Arch support is built for Plasma/KWin 6.8.2 and Qt 6.12.
+  against. Arch support is built for Plasma/KWin 6.8.4 and Qt 6.12.1.
 
 ## Installing
 
@@ -55,7 +55,7 @@ login screen.
 Download the `.pkg.tar.zst` from the [releases page](https://github.com/PreCosmos/Vaela/releases), then install it:
 
 ```bash
-sudo pacman -U ./vaela-desktop-1.3.9-1-x86_64.pkg.tar.zst
+sudo pacman -U ./vaela-desktop-1.3.10-1-x86_64.pkg.tar.zst
 ```
 
 Log out and select **Vaela** at the login screen. Remove it with
